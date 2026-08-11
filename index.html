@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marshall's Marketing / Business card concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --u: 148px;              /* one inch on screen */
+    --page: #E7E5E0;
+    --pageink: #1A1C21;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{ margin:0; padding:0; }
+  body{
+    background: var(--page);
+    color: var(--pageink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 56px 32px 80px;
+  }
+
+  .sheet{ max-width: 1180px; margin: 0 auto; }
+
+  .sheet-head{ border-bottom: 1px solid rgba(26,28,33,.25); padding-bottom: 20px; margin-bottom: 44px; }
+  .sheet-head h1{
+    font-family:"Archivo", sans-serif; font-weight:800; letter-spacing:-.02em;
+    font-size: 26px; margin: 0 0 6px;
+  }
+  .sheet-head p{ margin:0; font-size: 14px; max-width: 60ch; color: rgba(26,28,33,.72); line-height:1.5; }
+  .toggle{
+    margin-top:18px; display:inline-flex; align-items:center; gap:8px;
+    font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    background:#fff; border:1px solid rgba(26,28,33,.3); border-radius:2px; padding:8px 12px; cursor:pointer;
+  }
+  .toggle:focus-visible{ outline:2px solid #2563EB; outline-offset:2px; }
+
+  .concept{ margin-bottom: 56px; }
+  .concept-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:16px; flex-wrap:wrap; }
+  .concept-num{
+    font-family:"IBM Plex Mono", monospace; font-size:11px; letter-spacing:.14em;
+    padding:3px 7px; background:var(--pageink); color:#fff; border-radius:2px;
+  }
+  .concept-name{ font-family:"Archivo", sans-serif; font-weight:700; font-size:19px; letter-spacing:-.01em; }
+  .concept-note{ font-size:13.5px; color:rgba(26,28,33,.7); max-width:56ch; line-height:1.5; }
+
+  .pair{ display:flex; gap: 26px; flex-wrap:wrap; }
+  .slot{ display:flex; flex-direction:column; gap:8px; }
+  .slot-label{
+    font-family:"IBM Plex Mono", monospace; font-size:10px; letter-spacing:.16em;
+    text-transform:uppercase; color:rgba(26,28,33,.55);
+  }
+
+  /* ---- card shell: exactly 3.5in x 2in ---- */
+  .card{
+    position:relative;
+    width: calc(var(--u) * 3.5);
+    height: calc(var(--u) * 2);
+    overflow:hidden;
+    border-radius: calc(var(--u) * .045);
+    box-shadow: 0 calc(var(--u)*.02) calc(var(--u)*.09) rgba(0,0,0,.18);
+    -webkit-font-smoothing: antialiased;
+  }
+  .guides .card::after{
+    content:""; position:absolute; inset: calc(var(--u)*.125);
+    border:1px dashed rgba(255,0,90,.55); pointer-events:none; z-index:9;
+  }
+
+  /* =========================================================
+     01  DAY / NIGHT  / the split runs straight through the name
+     ========================================================= */
+  .dn-front{ background:#F4EFE2; }
+  .dn-half{ position:absolute; top:0; bottom:0; overflow:hidden; }
+  .dn-half-day{ left:0; width: calc(var(--u)*1.55); background:#F4EFE2; }
+  .dn-half-night{ left: calc(var(--u)*1.55); right:0; background:#0E1220; }
+  .dn-mark{
+    position:absolute; top: calc(var(--u)*.52); white-space:nowrap;
+    font-family:"Archivo", sans-serif; font-weight:900;
+    font-size: calc(var(--u)*.30); line-height:.94; letter-spacing:-.035em;
+    text-transform:uppercase; margin:0;
+  }
+  .dn-half-day .dn-mark{ left: calc(var(--u)*.26); color:#12141A; }
+  .dn-half-night .dn-mark{ left: calc(var(--u) * -1.29); color:#F4EFE2; }
+  .dn-rule{
+    position:absolute; left: calc(var(--u)*.26); top: calc(var(--u)*1.20);
+    width: calc(var(--u)*.42); height: calc(var(--u)*.022); background:#12141A;
+  }
+  .dn-slogan{
+    position:absolute; left: calc(var(--u)*.26); top: calc(var(--u)*1.34);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.082);
+    letter-spacing:.18em; text-transform:uppercase; color:#3A3B40; line-height:1.6;
+  }
+  .dn-sun{
+    position:absolute; left: calc(var(--u)*.26); top: calc(var(--u)*.22);
+    width: calc(var(--u)*.15); height: calc(var(--u)*.15); border-radius:50%;
+    background:#12141A;
+  }
+  .dn-moon{
+    position:absolute; right: calc(var(--u)*.26); top: calc(var(--u)*.22);
+    width: calc(var(--u)*.15); height: calc(var(--u)*.15); border-radius:50%;
+    background:#FFB23F; box-shadow: inset calc(var(--u)*.055) 0 0 0 #0E1220;
+  }
+  .dn-phone-front{
+    position:absolute; right: calc(var(--u)*.26); bottom: calc(var(--u)*.24);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.105);
+    color:#FFB23F; letter-spacing:.02em;
+  }
+
+  .dn-back{ background:#0E1220; color:#F4EFE2; padding: calc(var(--u)*.26); }
+  .dn-back-top{ display:flex; justify-content:space-between; align-items:flex-start; }
+  .dn-back-name{
+    font-family:"Archivo", sans-serif; font-weight:900; text-transform:uppercase;
+    font-size: calc(var(--u)*.13); letter-spacing:-.01em; line-height:1.05;
+  }
+  .dn-back-tag{
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.075);
+    letter-spacing:.18em; text-transform:uppercase; color:#FFB23F; text-align:right;
+  }
+  .dn-list{
+    position:absolute; left: calc(var(--u)*.26); bottom: calc(var(--u)*.62);
+    font-family:"Inter", sans-serif; font-size: calc(var(--u)*.095); line-height:1.55;
+    color:#C9CBD4;
+  }
+  .dn-contact{
+    position:absolute; left: calc(var(--u)*.26); right: calc(var(--u)*.26); bottom: calc(var(--u)*.24);
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-top:1px solid rgba(244,239,226,.22); padding-top: calc(var(--u)*.11);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.088); color:#F4EFE2;
+  }
+  .dn-contact b{ color:#FFB23F; font-weight:500; }
+
+  /* =========================================================
+     02  THE 24 STRIP / utility/service-van posture
+     ========================================================= */
+  .ut-front{ background:#FFFFFF; }
+  .ut-bar{
+    position:absolute; left:0; right:0; top:0; height: calc(var(--u)*.62);
+    background:#1F2124; display:flex; align-items:center; padding: 0 calc(var(--u)*.26);
+  }
+  .ut-bar span{
+    font-family:"Archivo", sans-serif; font-weight:800; color:#fff;
+    text-transform:uppercase; letter-spacing:-.015em; font-size: calc(var(--u)*.20); line-height:1;
+  }
+  .ut-body{ position:absolute; left: calc(var(--u)*.26); top: calc(var(--u)*.80); }
+  .ut-headline{
+    font-family:"Archivo", sans-serif; font-weight:600; color:#1F2124;
+    font-size: calc(var(--u)*.115); line-height:1.35; max-width: calc(var(--u)*2.1);
+  }
+  .ut-phone{
+    position:absolute; right: calc(var(--u)*.26); top: calc(var(--u)*.80); text-align:right;
+  }
+  .ut-phone em{
+    display:block; font-style:normal; font-family:"IBM Plex Mono", monospace;
+    font-size: calc(var(--u)*.07); letter-spacing:.16em; text-transform:uppercase; color:#6B6E74;
+    margin-bottom: calc(var(--u)*.045);
+  }
+  .ut-phone strong{
+    font-family:"IBM Plex Mono", monospace; font-weight:600; color:#1F2124;
+    font-size: calc(var(--u)*.125); letter-spacing:-.01em;
+  }
+  .ut-ticks{
+    position:absolute; left: calc(var(--u)*.26); right: calc(var(--u)*.26); bottom: calc(var(--u)*.30);
+    display:flex; gap: calc(var(--u)*.028); align-items:flex-end; height: calc(var(--u)*.14);
+  }
+  .ut-ticks i{ flex:1; background:#FF5A1F; height:64%; display:block; }
+  .ut-ticks i:nth-child(6n+1){ background:#1F2124; height:100%; }
+  .ut-scale{
+    position:absolute; left: calc(var(--u)*.26); right: calc(var(--u)*.26); bottom: calc(var(--u)*.15);
+    display:flex; justify-content:space-between;
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.062);
+    letter-spacing:.12em; color:#6B6E74; text-transform:uppercase;
+  }
+
+  .ut-back{ background:#1F2124; color:#fff; padding: calc(var(--u)*.26); }
+  .ut-back h3{
+    margin:0 0 calc(var(--u)*.10);
+    font-family:"IBM Plex Mono", monospace; font-weight:500; color:#FF8A4F;
+    font-size: calc(var(--u)*.072); letter-spacing:.2em; text-transform:uppercase;
+  }
+  .ut-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap: calc(var(--u)*.055) calc(var(--u)*.14);
+    font-family:"Inter", sans-serif; font-size: calc(var(--u)*.095); color:#E6E7E9;
+  }
+  .ut-foot{
+    position:absolute; left: calc(var(--u)*.26); right: calc(var(--u)*.26); bottom: calc(var(--u)*.24);
+    border-top:1px solid rgba(255,255,255,.2); padding-top: calc(var(--u)*.10);
+    display:flex; justify-content:space-between;
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.085); color:#fff;
+  }
+  .ut-foot span:last-child{ color:#FF8A4F; }
+
+  /* =========================================================
+     03  LIT SIGN / the storefront still on after close
+     ========================================================= */
+  .ls-front{
+    background:
+      radial-gradient(120% 90% at 50% 118%, rgba(255,214,140,.34) 0%, rgba(255,214,140,0) 58%),
+      #0A2A21;
+    color:#FFF3D6;
+  }
+  .ls-bulbs{
+    position:absolute; left:0; right:0; top: calc(var(--u)*.34);
+    display:flex; justify-content:center; gap: calc(var(--u)*.135);
+  }
+  .ls-bulbs i{
+    width: calc(var(--u)*.045); height: calc(var(--u)*.045); border-radius:50%;
+    background:#FFE9B0; box-shadow:0 0 calc(var(--u)*.09) rgba(255,233,176,.9);
+  }
+  .ls-name{
+    position:absolute; left:0; right:0; top: calc(var(--u)*.55); text-align:center;
+    font-family:"Bodoni Moda", Georgia, serif; font-weight:700;
+    font-size: calc(var(--u)*.30); line-height:1.02; letter-spacing:-.01em;
+  }
+  .ls-name small{
+    display:block; font-family:"Bodoni Moda", Georgia, serif; font-weight:400;
+    font-size: calc(var(--u)*.155); letter-spacing:.30em; text-transform:uppercase;
+    margin-top: calc(var(--u)*.05); color:#FFE9B0;
+  }
+  .ls-slogan{
+    position:absolute; left:0; right:0; bottom: calc(var(--u)*.26); text-align:center;
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.078);
+    letter-spacing:.26em; text-transform:uppercase; color:#BFD9CB;
+  }
+
+  .ls-back{ background:#FFF3D6; color:#0A2A21; padding: calc(var(--u)*.28); }
+  .ls-back-eyebrow{
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.07);
+    letter-spacing:.22em; text-transform:uppercase; color:#3E6B58;
+  }
+  .ls-back-line{
+    font-family:"Bodoni Moda", Georgia, serif; font-size: calc(var(--u)*.165);
+    line-height:1.34; margin-top: calc(var(--u)*.12); max-width: calc(var(--u)*2.55);
+  }
+  .ls-back-foot{
+    position:absolute; left: calc(var(--u)*.28); right: calc(var(--u)*.28); bottom: calc(var(--u)*.26);
+    display:flex; justify-content:space-between; align-items:flex-end;
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.088); color:#0A2A21;
+  }
+  .ls-back-foot em{ font-style:normal; display:block; color:#3E6B58; font-size: calc(var(--u)*.07); letter-spacing:.16em; text-transform:uppercase; margin-bottom: calc(var(--u)*.04); }
+
+  /* =========================================================
+     04  THE CARD IS THE SITE / browser front, markup back
+     ========================================================= */
+  .bw-front{ background:#fff; }
+  .bw-chrome{
+    position:absolute; left:0; right:0; top:0; height: calc(var(--u)*.34);
+    background:#F1F3F6; border-bottom:1px solid #DDE1E7;
+    display:flex; align-items:center; gap: calc(var(--u)*.06); padding: 0 calc(var(--u)*.14);
+  }
+  .bw-dots{ display:flex; gap: calc(var(--u)*.035); }
+  .bw-dots i{ width: calc(var(--u)*.045); height: calc(var(--u)*.045); border-radius:50%; background:#C7CCD4; }
+  .bw-url{
+    flex:1; background:#fff; border:1px solid #DDE1E7; border-radius: calc(var(--u)*.05);
+    padding: calc(var(--u)*.035) calc(var(--u)*.08);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.068); color:#4A5160;
+  }
+  .bw-body{ position:absolute; left: calc(var(--u)*.24); right: calc(var(--u)*.24); top: calc(var(--u)*.52); }
+  .bw-brand{
+    font-family:"Archivo", sans-serif; font-weight:800; font-size: calc(var(--u)*.145);
+    letter-spacing:-.02em; color:#0F172A;
+  }
+  .bw-brand i{ font-style:normal; color:#2563EB; }
+  .bw-h1{
+    margin-top: calc(var(--u)*.06);
+    font-family:"Inter", sans-serif; font-weight:500; font-size: calc(var(--u)*.10);
+    line-height:1.45; color:#3A4358; max-width: calc(var(--u)*1.9);
+  }
+  .bw-btn{
+    position:absolute; right: calc(var(--u)*.24); bottom: calc(var(--u)*.26);
+    background:#2563EB; color:#fff; border-radius: calc(var(--u)*.04);
+    padding: calc(var(--u)*.08) calc(var(--u)*.14);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.095); letter-spacing:-.01em;
+  }
+  .bw-loc{
+    position:absolute; left: calc(var(--u)*.24); bottom: calc(var(--u)*.28);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.072);
+    letter-spacing:.14em; text-transform:uppercase; color:#6B7387;
+  }
+
+  .bw-back{ background:#0F172A; padding: calc(var(--u)*.24); color:#CBD5E1; }
+  .bw-code{
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.088); line-height:1.62;
+    white-space:pre; color:#94A3B8;
+  }
+  .bw-code .t{ color:#7DD3FC; }   /* tag */
+  .bw-code .s{ color:#FCD34D; }   /* string */
+  .bw-code .k{ color:#F8FAFC; }   /* text node */
+  .bw-back-foot{
+    position:absolute; right: calc(var(--u)*.24); bottom: calc(var(--u)*.22);
+    font-family:"IBM Plex Mono", monospace; font-size: calc(var(--u)*.07);
+    letter-spacing:.16em; text-transform:uppercase; color:#94A3B8;
+  }
+
+  .specs{
+    border-top:1px solid rgba(26,28,33,.25); padding-top:18px; margin-top:8px;
+    font-family:"IBM Plex Mono", monospace; font-size:11.5px; line-height:1.9; color:rgba(26,28,33,.7);
+  }
+
+  @media print{
+    :root{ --u: 1in; }
+    body{ background:#fff; padding:0; }
+    .sheet-head, .specs, .toggle, .concept-note, .slot-label, .concept-num{ display:none; }
+    .concept{ page-break-inside: avoid; margin-bottom: .4in; }
+    .concept-name{ font-size:9pt; margin-bottom:.08in; }
+    .card{ box-shadow:none; border:1px solid #ccc; }
+  }
+
+  @media (max-width: 820px){
+    :root{ --u: 100px; }
+    body{ padding: 32px 18px 56px; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+
+  <header class="sheet-head">
+    <h1>Marshall's Marketing / four card directions</h1>
+    <p>Front and back, drawn at true trim size (3.5 x 2 in). Each direction takes the slogan literally in a different way, so you can pick the posture you want to walk into a room with.</p>
+    <button class="toggle" id="guideBtn" type="button" aria-pressed="false">Show safe area</button>
+  </header>
+
+  <!-- 01 -->
+  <section class="concept">
+    <div class="concept-head">
+      <span class="concept-num">01</span>
+      <span class="concept-name">Day / Night</span>
+      <span class="concept-note">The card splits down the middle and the split cuts straight through the name. Day on the left, night on the right, one business either way.</span>
+    </div>
+    <div class="pair">
+      <div class="slot">
+        <span class="slot-label">Front</span>
+        <div class="card dn-front">
+          <div class="dn-half dn-half-day">
+            <p class="dn-mark">Marshall's<br>Marketing</p>
+            <div class="dn-sun"></div>
+            <div class="dn-rule"></div>
+            <div class="dn-slogan">Working<br>day and night</div>
+          </div>
+          <div class="dn-half dn-half-night">
+            <p class="dn-mark">Marshall's<br>Marketing</p>
+          </div>
+          <div class="dn-moon"></div>
+          <div class="dn-phone-front">857.258.7046</div>
+        </div>
+      </div>
+      <div class="slot">
+        <span class="slot-label">Back</span>
+        <div class="card dn-back">
+          <div class="dn-back-top">
+            <div class="dn-back-name">Marshall's<br>Marketing</div>
+            <div class="dn-back-tag">Watertown<br>Mass.</div>
+          </div>
+          <div class="dn-list">Websites for small businesses.<br>Design, build, hosting, updates.</div>
+          <div class="dn-contact">
+            <span>857.258.7046</span>
+            <span><b>marshallsmarketing.com</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="concept">
+    <div class="concept-head">
+      <span class="concept-num">02</span>
+      <span class="concept-name">The 24 Strip</span>
+      <span class="concept-note">A bar chart of the working day along the bottom edge, all twenty four hours filled. Blunt, legible across a counter, built for a trades and Main Street crowd.</span>
+    </div>
+    <div class="pair">
+      <div class="slot">
+        <span class="slot-label">Front</span>
+        <div class="card ut-front">
+          <div class="ut-bar"><span>Marshall's Marketing</span></div>
+          <div class="ut-body">
+            <div class="ut-headline">Beautiful websites for small businesses, at a price that fits.</div>
+          </div>
+          <div class="ut-phone">
+            <em>Call or text</em>
+            <strong>857.258.7046</strong>
+          </div>
+          <div class="ut-ticks" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="ut-scale"><span>00</span><span>Working day and night</span><span>23</span></div>
+        </div>
+      </div>
+      <div class="slot">
+        <span class="slot-label">Back</span>
+        <div class="card ut-back">
+          <h3>What we build</h3>
+          <div class="ut-grid">
+            <span>New websites</span><span>Redesigns</span>
+            <span>Landing pages</span><span>Google listings</span>
+            <span>Hosting</span><span>Ongoing updates</span>
+          </div>
+          <div class="ut-foot">
+            <span>Watertown, MA</span>
+            <span>marshallsmarketing.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="concept">
+    <div class="concept-head">
+      <span class="concept-num">03</span>
+      <span class="concept-name">Lit Sign</span>
+      <span class="concept-note">The storefront sign still glowing after close. Bulbs across the top, warm light rising from below the trim. The dressiest of the four, for restaurants, salons, boutiques.</span>
+    </div>
+    <div class="pair">
+      <div class="slot">
+        <span class="slot-label">Front</span>
+        <div class="card ls-front">
+          <div class="ls-bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="ls-name">Marshall's<small>Marketing</small></div>
+          <div class="ls-slogan">Working day and night</div>
+        </div>
+      </div>
+      <div class="slot">
+        <span class="slot-label">Back</span>
+        <div class="card ls-back">
+          <div class="ls-back-eyebrow">Watertown, Massachusetts</div>
+          <div class="ls-back-line">Beautiful websites for small businesses, priced so a small business can say yes.</div>
+          <div class="ls-back-foot">
+            <span><em>Call or text</em>857.258.7046</span>
+            <span><em>Online</em>marshallsmarketing.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="concept">
+    <div class="concept-head">
+      <span class="concept-num">04</span>
+      <span class="concept-name">The Card Is The Site</span>
+      <span class="concept-note">The front is a browser window, the back is the markup behind it. It shows the product on the object itself, and the phone number reads as the button people are used to tapping.</span>
+    </div>
+    <div class="pair">
+      <div class="slot">
+        <span class="slot-label">Front</span>
+        <div class="card bw-front">
+          <div class="bw-chrome">
+            <div class="bw-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="bw-url">marshallsmarketing.com</div>
+          </div>
+          <div class="bw-body">
+            <div class="bw-brand">Marshall's Marketing<i>.</i></div>
+            <div class="bw-h1">Beautiful websites for small businesses. Working day and night.</div>
+          </div>
+          <div class="bw-loc">Watertown, MA</div>
+          <div class="bw-btn">857.258.7046</div>
+        </div>
+      </div>
+      <div class="slot">
+        <span class="slot-label">Back</span>
+        <div class="card bw-back">
+<div class="bw-code"><span class="t">&lt;address</span> <span class="s">class="marshalls"</span><span class="t">&gt;</span>
+  <span class="k">Marshall's Marketing</span>
+  <span class="k">Watertown, MA</span>
+  <span class="t">&lt;a</span> <span class="s">href="tel:8572587046"</span><span class="t">&gt;</span><span class="k">857.258.7046</span><span class="t">&lt;/a&gt;</span>
+<span class="t">&lt;/address&gt;</span></div>
+          <div class="bw-back-foot">Working day and night</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="specs">
+    Trim 3.5 x 2 in / bleed 3.75 x 2.25 in / safe area 0.125 in inside trim<br>
+    Ink 01 #0E1220 + #FFB23F on #F4EFE2 / 02 #1F2124 + #FF5A1F / 03 #0A2A21 + #FFF3D6 / 04 #0F172A + #2563EB<br>
+    Type Archivo, Bodoni Moda, IBM Plex Mono, Inter / all text pairs pass WCAG AA<br>
+    Assumed domain marshallsmarketing.com, swap for the real one before print
+  </div>
+
+</div>
+
+<script>
+  var btn = document.getElementById('guideBtn');
+  var sheet = document.getElementById('sheet');
+  btn.addEventListener('click', function(){
+    var on = sheet.classList.toggle('guides');
+    btn.setAttribute('aria-pressed', String(on));
+    btn.textContent = on ? 'Hide safe area' : 'Show safe area';
+  });
+</script>
+</body>
+</html>
